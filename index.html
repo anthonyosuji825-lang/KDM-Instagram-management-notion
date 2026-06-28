@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KDM Social Groups — Instagram Management Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #0b0c10;
+    --surface:   #13151c;
+    --surface2:  #1c1f2b;
+    --border:    #252836;
+    --accent:    #7c6dfa;
+    --accent2:   #fa6d9b;
+    --accent3:   #6dfacc;
+    --text:      #e8e9f0;
+    --muted:     #8b8fa8;
+    --tag-bg:    #1e1b3a;
+    --tag-text:  #a89bfa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 270px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 40px;
+    transition: transform .3s ease;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .logo-text { font-size: 13px; font-weight: 700; letter-spacing: .03em; }
+  .logo-sub  { font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+
+  .nav-section { padding: 18px 16px 6px; }
+  .nav-section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 6px; padding-left: 6px;
+  }
+  .nav-item {
+    display: block; padding: 7px 10px;
+    border-radius: 7px; color: var(--muted);
+    font-size: 12.5px; text-decoration: none;
+    transition: background .15s, color .15s;
+    line-height: 1.4;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: var(--tag-bg); color: var(--tag-text);
+  }
+  .nav-item .nav-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--accent);
+    margin-right: 6px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 270px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,109,250,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(250,109,155,.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--tag-bg); border: 1px solid rgba(124,109,250,.3);
+    color: var(--tag-text);
+    font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--accent3); border-radius: 50%; }
+  .hero-title {
+    font-family: 'IBM Plex Serif', Georgia, serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin-bottom: 24px;
+    max-width: 760px;
+  }
+  .hero-title span { color: var(--accent); font-style: italic; }
+  .hero-desc {
+    font-size: 17px; color: var(--muted); max-width: 640px;
+    line-height: 1.75; margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .hero-meta-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+  .hero-meta-value { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  /* ── CONTENT WRAPPER ── */
+  .content {
+    padding: 0 60px 80px;
+  }
+
+  /* ── MODULE HEADER ── */
+  .module {
+    padding-top: 70px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .module:first-of-type { border-top: none; margin-top: 0; padding-top: 60px; }
+
+  .module-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    color: var(--accent); letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--tag-bg);
+    padding: 4px 12px; border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .module-title {
+    font-family: 'IBM Plex Serif', Georgia, serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 600; line-height: 1.2;
+    margin-bottom: 14px; letter-spacing: -.01em;
+  }
+  .module-intro {
+    font-size: 16px; color: var(--muted);
+    max-width: 700px; line-height: 1.8;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── LESSON ── */
+  .lesson { margin-bottom: 56px; }
+  .lesson-title {
+    font-size: 21px; font-weight: 700;
+    margin-bottom: 16px; color: var(--text);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .lesson-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    background: var(--tag-bg);
+    padding: 3px 8px; border-radius: 4px;
+    margin-top: 4px; flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  /* ── BODY TEXT ── */
+  .lesson p {
+    font-size: 15.5px; line-height: 1.85;
+    color: #cccfe0;
+    margin-bottom: 18px;
+    max-width: 760px;
+  }
+  .lesson p strong { color: var(--text); font-weight: 600; }
+  .lesson p em { color: var(--accent3); font-style: normal; font-weight: 500; }
+
+  /* ── CALLOUT BLOCKS ── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--surface2);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin: 24px 0;
+    max-width: 760px;
+  }
+  .callout.green  { border-color: var(--accent3); }
+  .callout.pink   { border-color: var(--accent2); }
+  .callout.yellow { border-color: #facc6d; }
+
+  .callout-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .callout.green  .callout-label { color: var(--accent3); }
+  .callout.pink   .callout-label { color: var(--accent2); }
+  .callout.yellow .callout-label { color: #facc6d; }
+
+  .callout p {
+    font-size: 14.5px !important;
+    line-height: 1.75 !important;
+    color: var(--muted) !important;
+    margin-bottom: 0 !important;
+  }
+  .callout p + p { margin-top: 10px !important; }
+
+  /* ── EXAMPLE BLOCK ── */
+  .example {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 28px 0;
+    max-width: 760px;
+  }
+  .example-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .example-label::before {
+    content: ''; width: 20px; height: 1px; background: var(--accent2);
+  }
+  .example p {
+    font-size: 14.5px !important;
+    color: #b0b3c8 !important;
+    line-height: 1.75 !important;
+    margin-bottom: 10px !important;
+    max-width: 100% !important;
+  }
+  .example p:last-child { margin-bottom: 0 !important; }
+
+  /* ── LIST ── */
+  .lesson ul, .lesson ol {
+    max-width: 740px;
+    padding-left: 0;
+    margin-bottom: 20px;
+    list-style: none;
+  }
+  .lesson ul li, .lesson ol li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 15px; line-height: 1.8;
+    color: #cccfe0;
+    margin-bottom: 10px;
+  }
+  .lesson ul li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 12px;
+    top: 3px;
+  }
+  .lesson ol { counter-reset: ol-counter; }
+  .lesson ol li { counter-increment: ol-counter; }
+  .lesson ol li::before {
+    content: counter(ol-counter) ".";
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600; top: 2px;
+  }
+  .lesson li strong { color: var(--text); }
+
+  /* ── GRID ── */
+  .grid2 {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin: 24px 0; max-width: 760px;
+  }
+  .grid-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .grid-card-title {
+    font-size: 13px; font-weight: 700; color: var(--text);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .grid-card-title .icon { font-size: 16px; }
+  .grid-card p {
+    font-size: 13.5px !important;
+    color: var(--muted) !important;
+    line-height: 1.65 !important;
+    margin-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* ── DIVIDER ── */
+  .lesson-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+    max-width: 760px;
+  }
+
+  /* ── PROGRESS BAR DECORATIVE ── */
+  .module-progress {
+    display: flex; gap: 4px; margin-bottom: 30px; max-width: 760px;
+  }
+  .mp-seg {
+    height: 3px; flex: 1; border-radius: 2px;
+    background: var(--border);
+  }
+  .mp-seg.fill { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* ── TOC CARD ── */
+  .toc-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 40px 0 0;
+    max-width: 760px;
+  }
+  .toc-card-title {
+    font-size: 13px; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px; color: var(--muted);
+  }
+  .toc-list li:last-child { border-bottom: none; }
+  .toc-list li a {
+    color: var(--muted); text-decoration: none;
+    transition: color .15s;
+    flex: 1;
+  }
+  .toc-list li a:hover { color: var(--tag-text); }
+  .toc-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--accent);
+    min-width: 24px;
+  }
+
+  /* ── MOBILE ── */
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .hero { padding: 70px 24px 40px; }
+    .content { padding: 0 24px 60px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .menu-toggle { display: flex; }
+  }
+
+  /* ── SCROLLED NAV HIGHLIGHT ── */
+  .sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.6);
+    z-index: 99;
+  }
+  .sidebar-overlay.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- Mobile toggle -->
+<button class="menu-toggle" id="menuToggle">☰</button>
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📱</div>
+    <div>
+      <div class="logo-text">KDM Social Groups</div>
+      <div class="logo-sub">Instagram Academy</div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Introduction</div>
+    <a class="nav-item" href="#overview"><span class="nav-num">00</span>Course Overview</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 1</div>
+    <a class="nav-item" href="#module1"><span class="nav-num">01</span>The Role of an Instagram Manager</a>
+    <a class="nav-item" href="#m1-identity">→ Brand Identity</a>
+    <a class="nav-item" href="#m1-mindset">→ The Professional Mindset</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 2</div>
+    <a class="nav-item" href="#module2"><span class="nav-num">02</span>Account Setup & Foundations</a>
+    <a class="nav-item" href="#m2-bio">→ Bio & Profile</a>
+    <a class="nav-item" href="#m2-links">→ Links & Highlights</a>
+    <a class="nav-item" href="#m2-switch">→ Business Account</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 3</div>
+    <a class="nav-item" href="#module3"><span class="nav-num">03</span>Daily Operations</a>
+    <a class="nav-item" href="#m3-dm">→ DM Management</a>
+    <a class="nav-item" href="#m3-comments">→ Comment Engagement</a>
+    <a class="nav-item" href="#m3-monitoring">→ Monitoring & Listening</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 4</div>
+    <a class="nav-item" href="#module4"><span class="nav-num">04</span>Content Strategy</a>
+    <a class="nav-item" href="#m4-pillars">→ Content Pillars</a>
+    <a class="nav-item" href="#m4-calendar">→ Content Calendar</a>
+    <a class="nav-item" href="#m4-types">→ Post Types</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 5</div>
+    <a class="nav-item" href="#module5"><span class="nav-num">05</span>Content Creation</a>
+    <a class="nav-item" href="#m5-visuals">→ Visuals & Design</a>
+    <a class="nav-item" href="#m5-captions">→ Writing Captions</a>
+    <a class="nav-item" href="#m5-hashtags">→ Hashtag Strategy</a>
+    <a class="nav-item" href="#m5-reels">→ Reels</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 6</div>
+    <a class="nav-item" href="#module6"><span class="nav-num">06</span>Scheduling & Publishing</a>
+    <a class="nav-item" href="#m6-timing">→ Timing & Frequency</a>
+    <a class="nav-item" href="#m6-tools">→ Scheduling Tools</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 7</div>
+    <a class="nav-item" href="#module7"><span class="nav-num">07</span>Growth & Engagement</a>
+    <a class="nav-item" href="#m7-organic">→ Organic Growth</a>
+    <a class="nav-item" href="#m7-collab">→ Collaborations</a>
+    <a class="nav-item" href="#m7-influencer">→ Influencer Outreach</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 8</div>
+    <a class="nav-item" href="#module8"><span class="nav-num">08</span>Instagram Stories</a>
+    <a class="nav-item" href="#m8-types">→ Story Formats</a>
+    <a class="nav-item" href="#m8-stickers">→ Interactive Stickers</a>
+    <a class="nav-item" href="#m8-highlights">→ Highlights</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 9</div>
+    <a class="nav-item" href="#module9"><span class="nav-num">09</span>Analytics & Reporting</a>
+    <a class="nav-item" href="#m9-metrics">→ Key Metrics</a>
+    <a class="nav-item" href="#m9-insights">→ Instagram Insights</a>
+    <a class="nav-item" href="#m9-reporting">→ Client Reporting</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 10</div>
+    <a class="nav-item" href="#module10"><span class="nav-num">10</span>Paid Advertising Basics</a>
+    <a class="nav-item" href="#m10-ads">→ Instagram Ads</a>
+    <a class="nav-item" href="#m10-targeting">→ Audience Targeting</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 11</div>
+    <a class="nav-item" href="#module11"><span class="nav-num">11</span>Crisis & Reputation</a>
+    <a class="nav-item" href="#m11-crisis">→ Crisis Response</a>
+    <a class="nav-item" href="#m11-negative">→ Negative Comments</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Module 12</div>
+    <a class="nav-item" href="#module12"><span class="nav-num">12</span>KDM Workflows & Standards</a>
+    <a class="nav-item" href="#m12-process">→ Delivery Process</a>
+    <a class="nav-item" href="#m12-voice">→ Brand Voice Guide</a>
+    <a class="nav-item" href="#m12-checklist">→ Manager Checklist</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero" id="overview">
+    <div class="hero-eyebrow"><span class="dot"></span>KDM Social Groups · Academy</div>
+    <h1 class="hero-title">
+      The Complete Instagram<br/>
+      <span>Social Media Management</span><br/>
+      Academy
+    </h1>
+    <p class="hero-desc">
+      Everything a professional Instagram manager at KDM Social Groups needs to know — from the first login to building brands that consistently grow, convert, and connect. This is not a summary. This is the full curriculum.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Modules</span>
+        <span class="hero-meta-value">12 Modules</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Level</span>
+        <span class="hero-meta-value">Beginner → Expert</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Platform</span>
+        <span class="hero-meta-value">Instagram</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Brand</span>
+        <span class="hero-meta-value">KDM Social Groups</span>
+      </div>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-card-title">What You Will Learn</div>
+      <ul class="toc-list">
+        <li><span class="toc-num">01</span><a href="#module1">The Role, Responsibilities & Mindset of an Instagram Manager</a></li>
+        <li><span class="toc-num">02</span><a href="#module2">Account Setup, Profile Optimization & Brand Foundations</a></li>
+        <li><span class="toc-num">03</span><a href="#module3">Daily Operations — DMs, Comments & Community Monitoring</a></li>
+        <li><span class="toc-num">04</span><a href="#module4">Content Strategy — Pillars, Calendars & Post Planning</a></li>
+        <li><span class="toc-num">05</span><a href="#module5">Content Creation — Visuals, Captions, Hashtags & Reels</a></li>
+        <li><span class="toc-num">06</span><a href="#module6">Scheduling, Publishing & Posting Discipline</a></li>
+        <li><span class="toc-num">07</span><a href="#module7">Organic Growth, Collaborations & Influencer Outreach</a></li>
+        <li><span class="toc-num">08</span><a href="#module8">Instagram Stories — Formats, Stickers & Highlights</a></li>
+        <li><span class="toc-num">09</span><a href="#module9">Analytics, Insights & Client Reporting</a></li>
+        <li><span class="toc-num">10</span><a href="#module10">Paid Advertising Basics on Instagram</a></li>
+        <li><span class="toc-num">11</span><a href="#module11">Crisis Management & Reputation Defense</a></li>
+        <li><span class="toc-num">12</span><a href="#module12">KDM Standards, Workflows & The Manager Checklist</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── CONTENT ── -->
+  <div class="content">
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 1 — THE ROLE
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module1">
+    <div class="module-tag">Module 01</div>
+    <h2 class="module-title">The Role, Responsibilities & Mindset of an Instagram Manager</h2>
+    <p class="module-intro">Before touching a single post, you need to understand what this job actually is. An Instagram manager is not a person who posts photos. An Instagram manager is a brand steward, a communicator, a strategist, a creative director, a data analyst, and a customer service representative — all operating from a single screen. This module explains what the role truly demands.</p>
+
+    <div class="module-progress">
+      <div class="mp-seg fill"></div><div class="mp-seg fill"></div><div class="mp-seg"></div>
+      <div class="mp-seg"></div><div class="mp-seg"></div><div class="mp-seg"></div>
+    </div>
+
+    <!-- LESSON 1.1 -->
+    <div class="lesson" id="m1-identity">
+      <div class="lesson-title"><span class="lesson-num">1.1</span>What an Instagram Manager Actually Does</div>
+
+      <p>Most people, when they hear "Instagram manager," imagine someone who scrolls through Instagram for hours, posts a photo with a nice caption, and gets paid for it. This is one of the most damaging misconceptions in the industry, and if you carry it into this role, it will show in every account you manage. The reality is far more demanding — and far more rewarding.</p>
+
+      <p>An Instagram manager at KDM Social Groups is the day-to-day voice, face, and strategic engine of a brand's presence on Instagram. Every action you take — every post published, every DM answered, every comment liked, every story created — directly shapes how the public perceives that brand. You are not decorating a page. You are building a brand's reputation, trust, and revenue pipeline, one interaction at a time.</p>
+
+      <p>Your responsibilities span three core areas: <strong>communication</strong> (responding to messages, engaging with followers, managing the community), <strong>content</strong> (planning, creating, writing, and publishing everything that appears on the account), and <strong>strategy</strong> (analyzing performance data, identifying growth opportunities, and making informed decisions about what to do next).</p>
+
+      <div class="callout">
+        <div class="callout-label">Core Principle</div>
+        <p>Instagram is not a broadcasting tool — it is a two-way communication platform. Brands that only push content without engaging their audience will always underperform compared to brands that treat Instagram as a community. As the manager, your job is to make both happen simultaneously.</p>
+      </div>
+
+      <p>At KDM Social Groups, you will often be managing accounts for clients across different industries — a fashion brand, a restaurant, a real estate agency, a fitness coach, or a product-based business. The platform is the same. The principles are the same. But the execution, tone, and content must be completely customized to each brand's world. Part of your skill as a manager is the ability to step into any brand's voice and make it feel authentic.</p>
+
+      <p>The scope of the Instagram manager role at KDM includes, but is not limited to:</p>
+
+      <ul>
+        <li><strong>Content strategy and planning</strong> — deciding what to post, when, and why, based on the brand's goals and audience behavior</li>
+        <li><strong>Content creation and sourcing</strong> — designing graphics, writing captions, editing short videos, or coordinating with photographers and designers</li>
+        <li><strong>Community management</strong> — responding to DMs, replying to comments, engaging with followers, and building relationships</li>
+        <li><strong>Growth activities</strong> — executing engagement tactics, identifying collaboration opportunities, and attracting new audiences</li>
+        <li><strong>Analytics and reporting</strong> — reading performance data, identifying patterns, and reporting results to clients or supervisors</li>
+        <li><strong>Brand consistency</strong> — ensuring that every piece of content is visually and tonally aligned with the brand's identity</li>
+        <li><strong>Crisis management</strong> — handling negative situations, public complaints, or sensitive issues professionally and quickly</li>
+      </ul>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- LESSON 1.2 -->
+    <div class="lesson" id="m1-mindset">
+      <div class="lesson-title"><span class="lesson-num">1.2</span>The Professional Mindset of a KDM Manager</div>
+
+      <p>The single most important thing that separates an excellent Instagram manager from an average one is not skill — it is mindset. Skills can be taught. Mindset is the foundation everything else is built on. At KDM Social Groups, there are five mindset principles every manager is expected to internalize from day one.</p>
+
+      <p><strong>1. You represent a brand, not yourself.</strong> When you log into a client's account, your personal opinions, preferences, and aesthetic do not matter. What matters is the brand's identity, the brand's audience, and the brand's goals. If you personally dislike a particular color palette but it is core to the brand's visual identity, you use it without hesitation. If your personal caption style is casual and playful but the brand is formal and professional, you write formally and professionally. The moment you start expressing yourself instead of the brand, you have failed at the job.</p>
+
+      <p><strong>2. You think in outcomes, not activities.</strong> Posting three times a week is not a goal. Getting more followers is not a goal. These are activities and vanity metrics. A real goal is: "Increase website link-in-bio clicks by 30% this month." A real goal is: "Generate 15 DM inquiries for the client's new product launch." Every action you take must be traceable back to a business outcome. Ask yourself constantly: why am I doing this, and how does it move the needle for this brand?</p>
+
+      <p><strong>3. You are proactive, not reactive.</strong> An amateur Instagram manager waits for things to happen — they post when they feel like it, respond to DMs eventually, and look at analytics after the fact. A professional at KDM Social Groups plans ahead, schedules content in advance, monitors the account daily, and reviews analytics every week to catch trends before they become problems or opportunities before they pass.</p>
+
+      <p><strong>4. You treat every brand as if it were your own business.</strong> When you manage a client's Instagram account, you should feel a sense of ownership and pride. Their success is your success. Their growth matters. Their reputation is in your hands. This attitude produces better decisions, more creative ideas, and more consistent execution than any process or checklist alone can achieve.</p>
+
+      <p><strong>5. You keep learning.</strong> Instagram changes constantly. Algorithms evolve. New features launch. Audience behaviors shift. What worked six months ago may not work today. A professional manager stays informed by following industry news, studying successful accounts, experimenting with new formats, and continuously improving. At KDM Social Groups, curiosity is not optional — it is a professional requirement.</p>
+
+      <div class="example">
+        <div class="example-label">Real-World Scenario</div>
+        <p>Imagine you're managing the Instagram account for a luxury skincare brand. A follower leaves a comment saying the products are "overpriced and not worth it." An amateur manager might ignore it, delete it, or snap back defensively. A KDM professional acknowledges the comment calmly, thanks the person for their feedback, and invites them to DM for a personal conversation. Why? Because how a brand responds to criticism publicly is watched by hundreds of other followers. One well-handled negative comment can build more trust than ten positive ones.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 2 — ACCOUNT SETUP
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module2">
+    <div class="module-tag">Module 02</div>
+    <h2 class="module-title">Account Setup, Profile Optimization & Brand Foundations</h2>
+    <p class="module-intro">Before any content is created or any follower is engaged, the Instagram profile must be set up correctly. The profile is the homepage of the brand on Instagram — it is the first thing a new visitor sees, and it determines whether they stay or leave within three seconds. Getting it right is not optional.</p>
+
+    <div class="module-progress">
+      <div class="mp-seg fill"></div><div class="mp-seg fill"></div><div class="mp-seg fill"></div>
+      <div class="mp-seg"></div><div class="mp-seg"></div><div class="mp-seg"></div>
+    </div>
+
+    <!-- 2.1 -->
+    <div class="lesson" id="m2-bio">
+      <div class="lesson-title"><span class="lesson-num">2.1</span>The Bio — Writing a Profile That Converts Visitors into Followers</div>
+
+      <p>The Instagram bio is 150 characters of some of the most powerful real estate in digital marketing. In those 150 characters, you must tell a visitor: who this brand is, what it does, who it is for, and why they should follow or click. Every word must earn its place.</p>
+
+      <p>A weak bio is vague and generic — something like "We love fashion and lifestyle ✨." A strong bio is specific, benefit-led, and action-oriented. It speaks directly to the target audience and gives them a clear reason to take the next step.</p>
+
+      <p>The bio is structured in layers. The first line should communicate the brand's core offering or value proposition. This is the most important line because it is what shows on the profile even when the bio is collapsed on mobile. Think of it as a headline: "Custom-made African fashion for bold women" or "Lagos's fastest food delivery, order in 3 clicks."</p>
+
+      <p>The second and third lines deepen the picture — they can include a key differentiator ("Shipped worldwide"), a social proof element ("Trusted by 10,000+ customers"), or a personality cue ("Zero compromise on quality"). The final line should always include a call to action that directs the visitor to click the link in bio — for example, "👇 Shop our new collection" or "📩 Book a free consultation."</p>
+
+      <div class="callout green">
+        <div class="callout-label">What a Strong Bio Looks Like</div>
+        <p><strong>Line 1 (Value):</strong> Premium hair extensions for Nigerian women<br/>
+        <strong>Line 2 (Differentiator):</strong> 100% human hair · Quick delivery across Nigeria<br/>
+        <strong>Line 3 (Social Proof):</strong> Trusted by 5,000+ happy customers<br/>
+        <strong>Line 4 (CTA):</strong> 👇 Shop now — link below</p>
+      </div>
+
+      <p>The <strong>profile name</strong> (not the username) is searchable on Instagram. This means you should include a keyword alongside the brand name when possible. Instead of just "Zara Lagos," consider "Zara Lagos | Fashion Boutique" — because people searching for "fashion boutique" or "Lagos boutique" may discover the account through that keyword in the name field.</p>
+
+      <p>The <strong>profile photo</strong> should always be the brand's logo on a clean, solid background. It must be clearly visible even at the tiny size it appears next to comments and DMs. Avoid using photos of products, people, or complex graphics as profile photos — the logo is the anchor of brand recognition, and it must be recognizable at a glance.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 2.2 -->
+    <div class="lesson" id="m2-links">
+      <div class="lesson-title"><span class="lesson-num">2.2</span>The Link in Bio — Your Most Valuable Conversion Tool</div>
+
+      <p>Instagram only allows one clickable link on a profile (in the bio), which makes that link extraordinarily important. Every time you publish a post or story that references an external destination — a product, a booking form, a website, a blog post, a WhatsApp number — you are directing people to that single link. Managing it strategically is a core part of the Instagram manager's job.</p>
+
+      <p>For most business accounts, using a link aggregator tool like <em>Linktree</em>, <em>Beacons</em>, or <em>Later's link in bio</em> is the right choice. These tools let you create a simple, branded landing page that houses multiple links behind a single URL. So when someone clicks the link in your bio, they land on a page that shows: "Shop Now | Contact Us | Book a Call | Read Our Blog | Watch Our Latest Video." This removes the frustration of having to change the link every time you want to promote something different.</p>
+
+      <p>Each time you publish a post or story that calls for external action, update the featured links on your aggregator page to prioritize what is most relevant at that moment. For example, if you just launched a new product line, the "Shop New Collection" link should appear at the top of the aggregator page and the caption should say "Link in bio to shop."</p>
+
+      <div class="callout pink">
+        <div class="callout-label">Common Mistake</div>
+        <p>Many managers set up a link in bio and never update it. A brand that ran a sale three months ago but still has "SALE — 30% OFF" as the first link in bio looks disorganized and unmanaged. The link in bio should be reviewed and updated every single week, or whenever new content goes live that requires external action.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 2.3 -->
+    <div class="lesson" id="m2-switch">
+      <div class="lesson-title"><span class="lesson-num">2.3</span>Setting Up a Business Account — Why It Matters</div>
+
+      <p>Every brand account managed at KDM Social Groups must be set up as an Instagram Business Account (or Creator Account, depending on the brand type). A personal account is never appropriate for a brand, because it locks you out of critical tools that the job depends on.</p>
+
+      <p>Switching to a Business Account unlocks Instagram Insights, which gives you access to data about your followers (age, location, gender, when they are online), your posts (reach, impressions, saves, shares), and your stories (views, taps forward, exits). Without this data, you are managing blind. To switch, go to Settings → Account → Switch to Professional Account → Business.</p>
+
+      <p>A Business Account also enables you to add contact information (phone number, email, physical address) directly on the profile, which makes it easy for potential customers to reach the brand. It enables you to run paid promotions (ads) directly from the app. It allows you to connect the account to a Facebook Business Page, which is required for running ads through Meta Ads Manager. And it makes the account eligible for Instagram Shopping if the brand sells physical products.</p>
+
+      <p>Connecting to a Facebook Page requires that the person managing the account has admin access to the brand's Facebook Business Page. If this is not yet set up, it must be done before attempting to link the accounts. Once linked, the brand gains access to Meta's full advertising infrastructure, which is covered in Module 10.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 3 — DAILY OPERATIONS
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module3">
+    <div class="module-tag">Module 03</div>
+    <h2 class="module-title">Daily Operations — DMs, Comments & Community Monitoring</h2>
+    <p class="module-intro">Managing an Instagram account is not a once-a-day job. It is a living, breathing responsibility that requires daily attention, quick responses, and active community management. This module teaches you exactly what happens every day, why it matters, and how to do it professionally.</p>
+
+    <div class="module-progress">
+      <div class="mp-seg fill"></div><div class="mp-seg fill"></div><div class="mp-seg fill"></div>
+      <div class="mp-seg fill"></div><div class="mp-seg"></div><div class="mp-seg"></div>
+    </div>
+
+    <!-- 3.1 -->
+    <div class="lesson" id="m3-dm">
+      <div class="lesson-title"><span class="lesson-num">3.1</span>DM Management — The Brand's Customer Service Desk</div>
+
+      <p>A social media manager starts every working day by reviewing all incoming direct messages, because Instagram is not only a content platform — it is also a customer communication channel. Messages arrive from many different types of people: potential customers asking about pricing or availability, existing customers with complaints or questions, influencers or brands requesting collaborations, followers leaving general praise, and sometimes spam or irrelevant inquiries. The manager's job is to read every message, categorize it, and respond appropriately — all while maintaining the brand's voice, tone, and professionalism.</p>
+
+      <p>The first rule of DM management is <strong>speed</strong>. Instagram's algorithm rewards active accounts, and one of the signals it reads is response rate and response time. Instagram actually shows a "responds within [time frame]" badge on business profiles, and a fast response time builds customer trust. At KDM Social Groups, the standard is to respond to all DMs within 24 hours at minimum, and within 2–4 hours for any inquiry that appears to be from a potential paying customer.</p>
+
+      <p>The second rule is <strong>brand voice</strong>. Every message sent from a managed account should sound like the brand, not like a personal conversation. If the brand is professional and premium, the DM responses must be professional and precise. If the brand is fun and casual, the responses can be warm and playful. The tone in DMs must be consistent with the tone in captions and stories — because customers notice when the voice feels different, and inconsistency erodes trust.</p>
+
+      <p>Here is a framework for categorizing and handling DMs effectively:</p>
+
+      <ul>
+        <li><strong>Sales inquiries</strong> — Someone asking about pricing, product availability, or services. Respond quickly, give clear information, and guide them toward the next action (visiting the website, placing an order, booking a call). Use a friendly but professional tone. Provide value before pushing for the sale.</li>
+        <li><strong>Customer support requests</strong> — Someone with a complaint, a problem with an order, or a question about an existing purchase. Acknowledge the issue immediately, empathize, and escalate to the client if you do not have the information needed to resolve it. Never leave a support request unanswered.</li>
+        <li><strong>Collaboration requests</strong> — Influencers, partner brands, or content creators reaching out. Save these messages and forward them to the client or supervisor for review. Never agree to a collaboration without approval.</li>
+        <li><strong>General feedback and praise</strong> — Followers sharing positive experiences. Always respond with genuine appreciation. A simple "This makes our whole team's day! 🙏 Thank you for sharing" goes a long way in building loyalty.</li>
+        <li><strong>Spam and irrelevant messages</strong> — Filter these using Instagram's built-in tools (message requests can be filtered). Do not respond to obvious spam; use the block or restrict function if the account is posting harmful or offensive content.</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-label">Real-World Scenario</div>
+        <p>You manage an Instagram account for a women's clothing brand. At 9am, you open the DMs and find: one message asking "How much is the red dress in your last post?", one message saying "I ordered two weeks ago and my package hasn't arrived yet," one from a blogger asking if you do gifting collaborations, and one that's clearly spam. The right sequence: reply to the sales inquiry with pricing and a link to purchase, immediately escalate the shipping complaint to the client with the customer's details, forward the blogger's request to the client for review, and mark the spam as junk. All four done within 30 minutes. That is professional DM management.</p>
+      </div>
+
+      <p>Instagram also has a <strong>Quick Replies</strong> feature (under Settings → Business → Quick Replies) that allows you to create shortcut responses for frequently asked questions. Set up quick replies for your most common DM types — pricing questions, location, business hours, ordering instructions — so you can answer common queries in seconds without typing the same response repeatedly. This does not mean copy-pasting robotic responses; always personalize the beginning or end of the message to make it feel human.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 3.2 -->
+    <div class="lesson" id="m3-comments">
+      <div class="lesson-title"><span class="lesson-num">3.2</span>Comment Management — Building Community in Public</div>
+
+      <p>Every comment on a post is a public interaction. Other followers can see it. Potential customers read it. The way the brand responds to comments tells everyone watching what kind of company they are dealing with. Comment management is therefore not just about being polite — it is about brand positioning, trust-building, and community cultivation, all happening in public view.</p>
+
+      <p>The golden rule of comment management is: <strong>respond to every comment that deserves a response</strong>. This does not mean replying to one-word emoji comments (though liking them is a nice touch). It means responding substantively to any comment that contains a question, an opinion, a personal story, or a complaint. A response shows the follower — and everyone else watching — that the brand is present and cares about its audience.</p>
+
+      <p>When responding to positive comments, do not just write "Thank you!" — that is lazy and forgettable. Instead, personalize the response. If someone says "I just got my order and I'm obsessed with this bag," respond with "You have no idea how happy this makes us — enjoy every carry! 🤍 Come back and show us how you styled it." This kind of response creates an emotional connection, encourages repeat engagement, and often gets more comments from other followers who see the warm interaction.</p>
+
+      <p>When responding to negative comments, the approach must be calm, empathetic, and solution-oriented. Never argue, delete legitimate criticism, or ignore it. A well-handled public complaint can become a powerful trust signal. Something like: "We're really sorry to hear this wasn't the experience you deserved. Please DM us your order details and we'll make this right immediately 🙏" shows the brand takes responsibility and acts on problems. This response is public, which means hundreds of other followers will see that this brand handles issues professionally.</p>
+
+      <div class="callout yellow">
+        <div class="callout-label">Algorithm Note</div>
+        <p>Instagram's algorithm rewards posts that generate active conversation in the comments. The more comments a post receives, the more the algorithm shows it to other users. When you reply to comments, those replies also count as comment activity — meaning your engagement in the comment section literally amplifies the post's reach. Responding to comments is not just customer service; it is also a growth strategy.</p>
+      </div>
+
+      <p>There are also comments that must be <strong>hidden or deleted</strong>: spam links, hate speech, offensive language, competitor advertisements, or content that violates Instagram's community guidelines. Instagram allows you to hide specific comments (which removes them from the public view without the commenter knowing) and to set up <strong>automated filters</strong> (under Settings → Privacy → Hidden Words) to automatically hide or filter comments containing specific words or phrases. Set these filters up from day one on every account you manage.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 3.3 -->
+    <div class="lesson" id="m3-monitoring">
+      <div class="lesson-title"><span class="lesson-num">3.3</span>Social Listening & Account Monitoring</div>
+
+      <p>Beyond responding to what comes directly to the account, a professional Instagram manager also actively monitors what is being said about the brand outside of the brand's own posts. This practice is called social listening, and it is one of the most overlooked responsibilities in the role.</p>
+
+      <p>Social listening at the Instagram level means regularly searching for the brand's name, username, product names, and relevant hashtags to find posts where people have tagged or mentioned the brand without the account being notified. It means checking tagged photos and reels to see what content customers are creating featuring the brand. It means reading competitor comments to understand what the market is saying and identify gaps the brand can fill. And it means staying informed about industry trends, viral content, and cultural moments that the brand might be able to join relevantly.</p>
+
+      <p>On Instagram specifically, you should monitor: <em>Tagged Posts</em> (photos and reels where people have tagged the account), <em>Mentions in Stories</em> (which appear in notifications), and <em>Branded Hashtag Posts</em> (posts using the brand's custom hashtag, if one exists).</p>
+
+      <p>When you find user-generated content (UGC) — photos or videos that real customers have posted featuring the brand's product — this is gold. With the customer's permission, this content can be reposted to the brand's page. UGC is the most authentic, credible form of social proof because it shows real people using and enjoying the product. Always credit the original creator in the caption when reposting.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 4 — CONTENT STRATEGY
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module4">
+    <div class="module-tag">Module 04</div>
+    <h2 class="module-title">Content Strategy — Pillars, Calendars & Post Planning</h2>
+    <p class="module-intro">Content without strategy is just noise. This module teaches you how to think about content before you create it — how to build a framework that makes every post intentional, purposeful, and connected to the brand's goals. Strategy is what separates a managed account from a random one.</p>
+
+    <div class="module-progress">
+      <div class="mp-seg fill"></div><div class="mp-seg fill"></div><div class="mp-seg fill"></div>
+      <div class="mp-seg fill"></div><div class="mp-seg fill"></div><div class="mp-seg"></div>
+    </div>
+
+    <!-- 4.1 -->
+    <div class="lesson" id="m4-pillars">
+      <div class="lesson-title"><span class="lesson-num">4.1</span>Content Pillars — The Architecture of a Brand's Feed</div>
+
+      <p>Content pillars are the core categories of content that a brand consistently produces on Instagram. They are the structural backbone of a content strategy. Rather than waking up every day and wondering "what should I post?", content pillars give you a framework that ensures the brand covers a range of topics that serve different audience needs and business objectives.</p>
+
+      <p>Most brands at KDM Social Groups will have between three and five content pillars. The mix depends on the brand, but a well-rounded set of pillars typically covers: content that sells, content that educates, content that builds community, content that entertains, and content that builds credibility or authority.</p>
+
+      <div class="grid2">
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">🛍️</span> Promotional</div>
+          <p>Posts that directly promote products, services, or offers. Price announcements, new launches, sales, and CTAs to purchase or book. These should not dominate the feed — a rough guideline is 20–30% of posts.</p>
+        </div>
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">📚</span> Educational</div>
+          <p>Posts that teach the audience something valuable related to the brand's niche. Tips, how-tos, myths debunked, guides. Positions the brand as an authority and gives people a reason to follow even before they're ready to buy.</p>
+        </div>
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">🤝</span> Community</div>
+          <p>Posts that celebrate the audience — customer testimonials, UGC reposts, behind-the-scenes glimpses, "meet the team," and Q&A content. Builds belonging and loyalty around the brand.</p>
+        </div>
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">💡</span> Inspirational</div>
+          <p>Motivational quotes, aspirational lifestyle content, brand values, and mission-driven stories. Connects the brand to an emotional narrative that goes beyond the product itself.</p>
+        </div>
+      </div>
+
+      <p>When building content pillars for a new brand, start by asking four questions: What does this brand sell, and who buys it? What problems does this brand solve for its customers? What would make someone who doesn't know this brand decide to follow it? And what content would make an existing follower become a paying customer? The answers will naturally point you toward the right pillar categories for that specific brand.</p>
+
+      <div class="example">
+        <div class="example-label">Real-World Example — Fitness Coach</div>
+        <p>A personal trainer running an Instagram-based fitness coaching business might use these four pillars: (1) <strong>Workout Tips</strong> — free exercise videos and form corrections; (2) <strong>Client Transformations</strong> — before/after results with testimonials; (3) <strong>Nutrition Advice</strong> — meal prep ideas and eating habits for their audience's fitness goals; (4) <strong>Behind the Scenes</strong> — the coach's own workouts, lifestyle, and personality. Promotional posts about coaching packages and pricing would be woven in at around 25% of total content. This ensures the feed always has value to offer, regardless of whether the viewer is ready to buy yet.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 4.2 -->
+    <div class="lesson" id="m4-calendar">
+      <div class="lesson-title"><span class="lesson-num">4.2</span>The Content Calendar — Planning Before Creating</div>
+
+      <p>A content calendar is a schedule that maps out exactly what content will be published, when, on which format (post, reel, story, carousel), and from which content pillar. It is one of the most essential tools in an Instagram manager's workflow, and the absence of one is one of the clearest signs of an amateur operation.</p>
+
+      <p>A content calendar serves several important functions. First, it prevents the trap of reactive content creation — the panic of waking up on a Monday morning with nothing planned and scrambling to post something (anything) just to maintain frequency. Reactive content is almost always lower quality because it is rushed and unstrategic. Second, a calendar ensures variety — you can look at the week or month at a glance and confirm you are not posting the same content pillar five days in a row. Third, it creates accountability. At KDM Social Groups, content calendars are shared with clients for approval, which means the client has visibility into what is being planned and can provide feedback before anything goes live.</p>
+
+      <p>At KDM, content calendars are typically built on a <strong>monthly basis</strong> — meaning you plan 30 days of content at once, at least one week before the month begins. The calendar specifies for each planned post: the date and time of publishing, the content format (single image, carousel, reel, story), the content pillar it belongs to, the caption concept or draft, the visual brief or design notes, and the hashtag group to be used.</p>
+
+      <p>Building the calendar begins with mapping the month's significant dates — holidays, cultural events, product launches, brand anniversaries, and industry moments that the brand can participate in relevantly. Then you fill in the planned content around those anchor dates, making sure the pillar mix is balanced and the posting frequency is consistent. For most brands, three to five feed posts per week plus daily or near-daily stories is an appropriate cadence to maintain presence without overwhelming the audience.</p>
+
+      <div class="callout green">
+        <div class="callout-label">KDM Process</div>
+        <p>At KDM Social Groups, the content calendar is submitted to the client by the 25th of each month for the following month. Clients have 48 hours to provide feedback or approve. No content is published without client sign-off. This protects both the client and the agency, and keeps everyone aligned on the strategy.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 4.3 -->
+    <div class="lesson" id="m4-types">
+      <div class="lesson-title"><span class="lesson-num">4.3</span>Understanding Instagram Post Formats</div>
+
+      <p>Instagram today offers several content formats, and each one serves a different strategic purpose. As an Instagram manager, you must understand what each format does best and deploy them intentionally — not randomly.</p>
+
+      <ul>
+        <li><strong>Single Image Posts</strong> — Clean, focused, and fast to consume. Best for: strong visual statements, product highlights, quote graphics, or announcements where one image carries the full message. The limitation is that you only have one visual to tell your story, so the image must be compelling on its own.</li>
+
+        <li><strong>Carousel Posts</strong> — Multiple images or slides that the viewer swipes through. This is one of the highest-performing content formats on Instagram because it generates more engagement (swipes count as interactions) and allows for deeper storytelling. Carousels are ideal for: step-by-step tutorials, before-and-after content, lists (e.g., "5 reasons to…"), product showcases, case studies, and educational content that needs more than one slide. A proven carousel structure is: Hook slide (makes the viewer stop scrolling) → Value slides (deliver the promised content) → CTA slide (tells the viewer what to do next).</li>
+
+        <li><strong>Reels</strong> — Short vertical video content (up to 90 seconds, though 15–30 seconds typically performs best). Reels are Instagram's highest-reach format because the algorithm distributes them to non-followers through the Reels tab and the Explore page. If you want to grow an account and reach new audiences, Reels are the most powerful tool available right now. Covered in depth in Module 5.</li>
+
+        <li><strong>Stories</strong> — Vertical content that disappears after 24 hours. Stories are the most casual, spontaneous format on Instagram. They do not contribute to the permanent feed but are invaluable for daily brand presence, real-time updates, audience engagement (polls, questions, quizzes), and behind-the-scenes content. Covered in depth in Module 8.</li>
+      </ul>
+
+      <p>A professional content strategy uses all four formats strategically. A common framework is: Reels for reach (bringing in new audiences), Carousels for engagement and saves (nurturing existing followers with value), Single images for brand aesthetics (maintaining the visual identity), and Stories for daily connection and relationship-building.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 5 — CONTENT CREATION
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module5">
+    <div class="module-tag">Module 05</div>
+    <h2 class="module-title">Content Creation — Visuals, Captions, Hashtags & Reels</h2>
+    <p class="module-intro">Strategy tells you what to make. Creation is the act of making it. This module goes deep into every component of Instagram content production — how to think about visuals, how to write captions that compel action, how to use hashtags correctly, and how to produce Reels that grow accounts.</p>
+
+    <!-- 5.1 -->
+    <div class="lesson" id="m5-visuals">
+      <div class="lesson-title"><span class="lesson-num">5.1</span>Visual Content — Design Principles for Instagram</div>
+
+      <p>Instagram is fundamentally a visual platform. The quality, consistency, and appeal of a brand's visual content directly determines whether new visitors follow the account, whether existing followers engage with posts, and whether the brand is perceived as professional, credible, and worth paying attention to. Visual mediocrity is the fastest way to lose on Instagram, regardless of how good the captions or strategy are.</p>
+
+      <p>Every brand managed at KDM Social Groups must have a defined visual identity that is applied consistently across all content. This visual identity has four components: <strong>color palette</strong> (a set of 2–4 brand colors that appear in graphics and design elements), <strong>typography</strong> (the fonts used in text-based graphics and overlays), <strong>photography style</strong> (the mood, lighting, and editing style applied to all photos), and <strong>grid aesthetic</strong> (the overall look of the feed when viewed as a whole — does it feel cohesive?).</p>
+
+      <p>When creating or designing graphics for a brand, always work from the brand's identity guidelines. If the client does not have formal brand guidelines, create a simple visual reference document that captures their colors, fonts, and reference aesthetics before creating any content. This document becomes your design rulebook and ensures every piece of content looks like it belongs to the same brand.</p>
+
+      <p>For brands that do not have professional photography assets, you have two options. One is to work with stock photography sites (Pexels, Unsplash, Adobe Stock) to find high-quality images that match the brand's aesthetic — selecting images with consistent lighting, color tones, and subjects. The other is to educate the client on basic content capture — what kind of photos and videos to take with their phone, how to light them, and how to shoot products in a way that is Instagram-worthy. Many small business clients are capable of creating excellent raw content if given the right guidance.</p>
+
+      <p>For graphic design, tools like <em>Canva Pro</em> are the standard for most KDM managers. Canva allows you to set up a Brand Kit (colors, fonts, logos) and design templates that can be reused and updated efficiently. The advantage of templates is speed and consistency — once you have a suite of well-designed templates for a brand (carousel template, quote graphic template, announcement template), creating new content takes minutes instead of hours.</p>
+
+      <div class="callout">
+        <div class="callout-label">Design Rule</div>
+        <p>Always design for mobile first. Over 90% of Instagram users access the platform on mobile devices. Text must be large enough to read on a 6-inch screen. Important elements must not be near the edges of the frame, which may be obscured by the interface. Images must be sharp and clear even on a small screen. Before approving any design, check it on a mobile screen.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 5.2 -->
+    <div class="lesson" id="m5-captions">
+      <div class="lesson-title"><span class="lesson-num">5.2</span>Writing Captions — The Science and Art of Instagram Copy</div>
+
+      <p>A great visual stops the scroll. A great caption turns that pause into an action. Captions are where the brand's voice lives, where value is delivered, where curiosity is sparked, and where followers are moved to like, comment, save, click, or buy. Writing excellent Instagram captions is one of the highest-leverage skills in this job.</p>
+
+      <p>Every caption has a structure, even if it does not look like it does. Understanding this structure is what separates captions that convert from captions that are ignored.</p>
+
+      <p><strong>The Hook (First Line)</strong> — Instagram collapses captions after the first line or two and shows a "more" button. This means the first line of your caption is the most important line — it determines whether anyone reads the rest. The hook must be so compelling, surprising, intriguing, or relevant that the reader has no choice but to tap "more." Great hooks ask a provocative question, make a bold statement, promise a specific benefit, or start a story mid-action. Weak hooks start with "We are excited to announce," "Today we want to share," or the brand's name.</p>
+
+      <p><strong>The Body</strong> — After the hook, the caption delivers on its promise. If the hook asked a question, the body answers it. If the hook promised tips, the body delivers them. If the hook started a story, the body tells it. The body should be appropriately long for the content — not artificially short because you are afraid of long captions, and not artificially long because you are padding. The right length is however long the content needs to be, no more and no less.</p>
+
+      <p><strong>The Call to Action (CTA)</strong> — Every caption should end with a clear instruction telling the reader what to do next. CTAs are not afterthoughts — they are strategic directions. Common CTAs on Instagram include: "Save this post," "Tag a friend who needs to see this," "Comment below," "Click the link in bio," "DM us [keyword]," and "Share this with someone who…" The CTA you choose should match the goal of the post. If the goal is to increase saves (which signals value to the algorithm), end with "Save this for later." If the goal is reach, end with "Tag a friend."</p>
+
+      <div class="example">
+        <div class="example-label">Caption Before & After</div>
+        <p><strong>Before (weak):</strong> "We are excited to share our new collection of leather bags! We have been working hard on these and we hope you love them as much as we do. Check out our website to see more. 🛍️"</p>
+        <p><strong>After (strong):</strong> "You asked. We listened. 👀 The leather bag collection you've been waiting for is finally here — and yes, it's everything you imagined. Full-grain leather, hand-stitched details, and enough room for the life you actually live. We made 50 pieces. That's it. 🖤 Tap the link in bio to see which one has your name on it — and tag the person who's definitely borrowing it the minute you get it."</p>
+      </div>
+
+      <p>Caption length and style must match the brand's personality. A luxury fashion brand uses sophisticated, minimalist language. A streetwear brand uses bold, culture-fluent slang. A healthcare brand uses warm, clear, trustworthy language. Reading captions out loud is one of the best editing techniques — if it sounds unnatural when spoken, rewrite it.</p>
+
+      <p>Emojis are a legitimate and effective part of Instagram caption writing. They add visual rhythm to text, make the caption easier to scan, and inject personality. However, they must be used deliberately and in alignment with the brand's voice. A formal real estate firm should use emojis sparingly and professionally. A playful food brand can be generous with them. The rule is: emojis should enhance communication, not replace words or feel forced.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 5.3 -->
+    <div class="lesson" id="m5-hashtags">
+      <div class="lesson-title"><span class="lesson-num">5.3</span>Hashtag Strategy — Discoverability Without the Spam</div>
+
+      <p>Hashtags are Instagram's primary discovery mechanism. When a user searches for a hashtag or follows one, they see posts tagged with it. For brands and creators, hashtags are one of the key tools for reaching people who do not already follow the account — making them a growth tool, not just a labeling system.</p>
+
+      <p>Instagram allows up to 30 hashtags per post, but using all 30 indiscriminately is a mistake that many beginners make. The algorithm has evolved to recognize when accounts spam irrelevant hashtags, and doing so can actually reduce the post's reach. The professional approach is to use 5–15 highly relevant, strategically chosen hashtags per post.</p>
+
+      <p>Hashtags should be chosen across three size categories to maximize both reach and competition:</p>
+
+      <ul>
+        <li><strong>Large hashtags (1M+ posts)</strong> — Very broad, very competitive. Your post will appear in these feeds for seconds before being buried by the volume of content. Use 1–2 per post at most. Examples: #fashion, #fitness, #food, #photography.</li>
+        <li><strong>Medium hashtags (100K–1M posts)</strong> — More specific and manageable competition. Your post will stay visible longer in these feeds. Examples: #NigerianFashion, #LagosFood, #FitNigeria, #AfricanStyle.</li>
+        <li><strong>Small/niche hashtags (under 100K posts)</strong> — Highly specific, low competition. Your post will dominate these feeds and be seen by exactly the right audience. Examples: #AbujaBrides, #LagosNaturalHair, #PortHarcourtFoodBlog.</li>
+      </ul>
+
+      <p>In addition to these discovery hashtags, brands should also create and use a <strong>branded hashtag</strong> — a unique hashtag specific to the brand (e.g., #KDMStyled, #MyBrandName). Branded hashtags serve as a content library, collecting all posts that feature or mention the brand in one searchable place. Encourage followers to use the branded hashtag when they post about the brand, and feature the best ones on the brand's profile.</p>
+
+      <p>Hashtags should be placed at the end of the caption after a few line breaks, or in the first comment immediately after posting. Both approaches are equally effective — the choice is an aesthetic one. Many managers prefer the comment approach to keep the caption clean, especially for brands with a premium aesthetic where a block of hashtags can feel messy.</p>
+
+      <div class="callout pink">
+        <div class="callout-label">Avoid These Hashtag Mistakes</div>
+        <p>Never use banned hashtags (Instagram bans hashtags that have been used to spread harmful content). A banned hashtag can suppress your post's reach even if the other hashtags are fine. Check any new hashtag before using it by searching it in Instagram and seeing if a grid of posts appears — if it shows "No posts yet" or a limitation notice, the hashtag is likely shadowbanned. Also avoid using the same exact set of hashtags on every single post — Instagram may interpret this as spam behavior. Rotate hashtag groups and adapt them to each post's specific content.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 5.4 -->
+    <div class="lesson" id="m5-reels">
+      <div class="lesson-title"><span class="lesson-num">5.4</span>Reels — Instagram's Most Powerful Growth Engine</div>
+
+      <p>Instagram Reels are short, vertical videos that are distributed by the algorithm to both followers and non-followers across the Reels tab, the Explore page, and the main feed. Since Instagram introduced Reels to compete with TikTok, the platform has consistently prioritized Reels content in its distribution algorithm — meaning Reels consistently reach more people than any other content format on Instagram. For any brand looking to grow its following and expand its reach, Reels are the single most important type of content to produce.</p>
+
+      <p>Understanding what makes a Reel work begins with understanding that the algorithm measures two things above everything else: <strong>watch time</strong> (what percentage of viewers watch the whole video?) and <strong>replays</strong> (how many people watch it more than once?). A Reel that most people watch to the end — or watch again — will be pushed to massive new audiences. A Reel that most people skip within the first two seconds will be suppressed. This means the entire job of a Reel is to make people stay and come back.</p>
+
+      <p><strong>The First 1–3 Seconds (The Hook)</strong> — Everything in a Reel lives or dies by its opening. The first three seconds must immediately capture attention and create a compelling reason to keep watching. This can be done visually (a striking image, an unexpected action, movement that catches the eye) or verbally (a hook statement like "Stop scrolling if you've ever made this mistake" or "The one thing I wish someone told me before I started"). The hook's only job is to generate the thought: "I need to see where this is going."</p>
+
+      <p><strong>The Body</strong> — After the hook, the Reel delivers its content with pace and clarity. For educational Reels: deliver the information in clear, digestible points. For entertaining Reels: sustain the narrative tension. For promotional Reels: show the product in action in the most aspirational or relatable way. The key to good Reel pacing is editing — cut out pauses, dead air, and filler. The video should feel like it is always moving forward.</p>
+
+      <p><strong>Audio</strong> — Music and sounds significantly impact how Reels perform. Instagram tracks which audio is currently trending and may give a slight distribution boost to Reels using trending audio. Using a trending sound that fits the vibe of the content can dramatically increase a Reel's reach. Tools like Instagram's Reels editor and third-party tools like CapCut show trending audio. Beyond trending sounds, original audio (the creator's own voice, sound effects recorded on set) can also perform extremely well because it is unique.</p>
+
+      <p><strong>Text Overlays</strong> — Because many Instagram users watch Reels with the sound off (especially in public spaces), text overlays are essential for accessibility and comprehension. Key points, captions of what is being said, and labels on products should be included as text on screen. Keep text large, brief, and readable against the background.</p>
+
+      <div class="example">
+        <div class="example-label">Reel Script Structure — Educational Reel</div>
+        <p><strong>0–2s (Hook):</strong> Text on screen: "3 things your Instagram bio is costing you" — visual of a phone with Instagram open.</p>
+        <p><strong>2–4s (Setup):</strong> "If your Instagram bio doesn't do these three things, you're losing followers every single day."</p>
+        <p><strong>4–25s (Value):</strong> Point 1 — text overlay, spoken line, example. Point 2 — same. Point 3 — same. Each point is 5–7 seconds max.</p>
+        <p><strong>25–30s (CTA):</strong> "Follow us for daily Instagram tips that actually grow your brand. 👇"</p>
+      </div>
+
+      <p>At KDM Social Groups, the standard for Reels is a minimum of two Reels per week per managed account. Brands that need to grow faster should aim for four or more. Consistency matters more than perfection — a decent Reel published consistently outperforms a perfect Reel published once a month.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 6 — SCHEDULING
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module6">
+    <div class="module-tag">Module 06</div>
+    <h2 class="module-title">Scheduling, Publishing & Posting Discipline</h2>
+    <p class="module-intro">Great content posted at the wrong time to the wrong schedule is wasted. This module covers the mechanics and strategy of actually getting content live — when to post, how often, and how to use scheduling tools so nothing falls through the cracks.</p>
+
+    <!-- 6.1 -->
+    <div class="lesson" id="m6-timing">
+      <div class="lesson-title"><span class="lesson-num">6.1</span>Timing and Posting Frequency</div>
+
+      <p>The best time to post on Instagram is when your specific audience is online — and there is only one way to know exactly when that is: check the account's Instagram Insights. Under the Audience tab in Instagram Insights, you will find a section called "Most Active Times" which shows both the days and hours when that account's followers are most active on the platform. This is your primary guide for posting timing. Any general advice about "post at 9am Tuesday" is a starting point at best, and irrelevant at worst if your audience's behavior is different.</p>
+
+      <p>As a general framework (before data is available for a new account), posting between 7–9am, 12–2pm, and 6–9pm tends to align with when most people check their phones — morning routines, lunch breaks, and evening wind-downs. But for Nigerian audiences specifically, peak engagement often skews later in the evenings (7–10pm) and on weekends. Monitor the Insights weekly and adjust timing based on what the data shows.</p>
+
+      <p>Posting frequency should be ambitious but sustainable. A consistent posting schedule always outperforms a burst-and-disappear pattern. If you post ten posts in one week and then nothing for three weeks, the algorithm will not favor your account. A steady rhythm of 3–5 feed posts per week plus daily or near-daily Stories is ideal for most brands. The moment you establish a frequency, commit to it — your audience develops expectations and the algorithm rewards reliability.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 6.2 -->
+    <div class="lesson" id="m6-tools">
+      <div class="lesson-title"><span class="lesson-num">6.2</span>Scheduling Tools — Working Smarter, Not Harder</div>
+
+      <p>Manually logging into Instagram at the exact right time to post every single day across multiple client accounts is not sustainable. Scheduling tools solve this problem by allowing you to prepare content in advance and set it to publish automatically at the specified time. At KDM Social Groups, scheduling tools are a core part of the workflow — not an optional upgrade.</p>
+
+      <p>The most commonly used scheduling tools for Instagram include: <em>Meta Business Suite</em> (free, built by Facebook/Instagram, supports scheduling for both Instagram feed posts and Stories, and provides analytics), <em>Later</em> (a visual calendar-based planner that allows drag-and-drop scheduling and has a great link-in-bio tool), and <em>Buffer</em> (simple, clean, and reliable for teams managing multiple accounts). For most KDM accounts, Meta Business Suite is the primary tool since it is free, official, and integrated directly with Instagram's own systems.</p>
+
+      <p>When scheduling, always include the full caption, all hashtags, and the correct image or video file. Review scheduled posts 24 hours before they go live to ensure everything still looks correct — sometimes content that made sense when planned a week ago needs a quick update when the day comes. For time-sensitive content (trending news, cultural moments), always publish manually rather than scheduling, because by the time a scheduled post goes live the trend may have passed.</p>
+
+      <div class="callout green">
+        <div class="callout-label">Best Practice</div>
+        <p>At KDM Social Groups, all content for the week is scheduled every Monday by noon. This ensures no posts are missed due to a busy day, a personal emergency, or a scheduling oversight. The act of scheduling is not a set-and-forget process — every manager must check scheduled content daily to confirm it published correctly and respond to the engagement it generates.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 7 — GROWTH
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module7">
+    <div class="module-tag">Module 07</div>
+    <h2 class="module-title">Organic Growth, Collaborations & Influencer Outreach</h2>
+    <p class="module-intro">Growing an Instagram account without paid ads is one of the most valuable — and most misunderstood — skills in social media management. This module breaks down exactly how organic growth works and what actions consistently produce it.</p>
+
+    <!-- 7.1 -->
+    <div class="lesson" id="m7-organic">
+      <div class="lesson-title"><span class="lesson-num">7.1</span>Organic Growth — What Actually Moves the Needle</div>
+
+      <p>Organic growth on Instagram means gaining followers, reach, and engagement through content quality and community activity rather than paid promotion. It is slower than advertising but produces far more valuable, loyal audiences — because people who find a brand organically and choose to follow are genuinely interested in what the brand offers, not people who saw an ad and clicked without much thought.</p>
+
+      <p>The single most reliable driver of organic growth is consistently producing content that people want to save and share. <strong>Saves</strong> tell the algorithm that a piece of content was valuable enough to come back to. <strong>Shares</strong> (particularly to Stories) expose the brand to entirely new audiences. These two signals are more impactful for reach than likes or comments. Content that generates saves is typically educational, practical, or deeply resonant — the kind of thing someone thinks "I need to keep this" or "I need to send this to my friend."</p>
+
+      <p>Another key organic growth tactic is <strong>strategic engagement</strong> — spending deliberate time each day engaging with accounts in the brand's niche. This means commenting meaningfully on posts from accounts in the same industry, from accounts the target audience follows, and from accounts using relevant hashtags. The goal is to make the brand visible to new potential followers in a natural, value-adding way. A thoughtful comment on a popular post in the niche can attract hundreds of profile visits from people who read the comment and are curious about the brand.</p>
+
+      <p>Organic growth also comes from <strong>profile visits converting to follows</strong> — which is why the profile optimization in Module 2 matters so much. Every growth tactic ultimately drives traffic to the profile. If the profile is weak, disorganized, or unclear about what it offers, most of those visitors will leave without following. A strong, optimized profile can convert 20–30% of visitors into followers. A weak one converts less than 5%.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 7.2 -->
+    <div class="lesson" id="m7-collab">
+      <div class="lesson-title"><span class="lesson-num">7.2</span>Collaborations — Borrowing Audiences the Right Way</div>
+
+      <p>One of the fastest organic growth strategies on Instagram is collaboration — partnering with other accounts to create content together, share audiences, or cross-promote each other. Instagram's <strong>Collabs feature</strong> allows two accounts to co-author a post or Reel that appears on both of their feeds simultaneously, combining both accounts' reach and engagement in a single piece of content.</p>
+
+      <p>The most effective collaborations happen between brands or accounts whose audiences overlap but are not competing. A Nigerian women's clothing brand might collaborate with a makeup artist, a photographer, a lifestyle blogger, or a jewelry brand — all of whom share a similar female audience that is interested in style and beauty. A collaboration Reel styled by the clothing brand and featuring the jewelry brand would simultaneously introduce each brand to the other's audience in a credible, organic way.</p>
+
+      <p>When proposing a collaboration on behalf of a KDM client, always reach out with a clear, professional pitch that explains: who the brand is, what the collaboration would look like, what value it offers to both sides, and why this specific account would be a great partner. Never send a vague "let's collab!" message — it reads as desperate and unprofessional. A strong collaboration pitch looks like a business proposal, not a fan message.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 7.3 -->
+    <div class="lesson" id="m7-influencer">
+      <div class="lesson-title"><span class="lesson-num">7.3</span>Influencer Outreach — Managing Creator Partnerships</div>
+
+      <p>Influencer marketing is the practice of partnering with popular Instagram creators to promote a brand's products or services to their audience. When done well, it is one of the most powerful marketing channels available — because people trust recommendations from creators they follow far more than they trust traditional advertising. When done poorly, it is a waste of budget and can damage the brand's credibility.</p>
+
+      <p>Not all influencers are equal. There are four main tiers: <em>nano-influencers</em> (1K–10K followers), <em>micro-influencers</em> (10K–100K), <em>macro-influencers</em> (100K–1M), and <em>mega-influencers</em> (1M+). Counter-intuitively, nano and micro-influencers typically produce higher engagement rates and more credible recommendations than mega-influencers — their audiences are more tightly niched and personally connected to the creator. For most small-to-medium brands at KDM Social Groups, micro-influencer partnerships deliver the best return on investment.</p>
+
+      <p>Before recommending any influencer to a client, you must vet them: check their engagement rate (is it proportional to their follower count?), look at the comments on their recent posts (are the comments genuine and relevant, or are they generic emoji spam from bots?), examine whether their audience demographics match the brand's target market, and assess whether their existing content is aligned with the brand's values and aesthetic.</p>
+
+      <div class="callout yellow">
+        <div class="callout-label">Red Flag</div>
+        <p>An influencer with 100,000 followers but only 200–300 likes per post and dozens of vague comments like "nice pic!" and "great content!" has almost certainly purchased fake followers and engagement. These accounts have no real audience and produce zero real results for brands. Always calculate engagement rate (total likes + comments ÷ followers × 100) — a healthy rate is 3–6% for micro-influencers. Anything below 1% on a large account is suspicious.</p>
+      </div>
+
+      <p>When managing influencer partnerships, the manager's responsibilities include: identifying and vetting suitable creators, drafting outreach messages, negotiating terms (gifting, paid rate, deliverables, posting timeline, usage rights), providing the creator with a clear brief, tracking that deliverables are fulfilled on time, monitoring the performance of influencer content, and reporting results to the client.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 8 — STORIES
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module8">
+    <div class="module-tag">Module 08</div>
+    <h2 class="module-title">Instagram Stories — Formats, Interactive Tools & Highlights</h2>
+    <p class="module-intro">Stories are where daily brand personality lives. While feed posts are the polished, permanent face of the brand, Stories are the living, breathing, real-time connection between the brand and its community. Used well, Stories build a loyalty that no feed post can match.</p>
+
+    <!-- 8.1 -->
+    <div class="lesson" id="m8-types">
+      <div class="lesson-title"><span class="lesson-num">8.1</span>Story Formats & What to Post Daily</div>
+
+      <p>Instagram Stories have a 24-hour lifespan, which makes them perfect for content that is time-sensitive, spontaneous, or too casual for the permanent feed. They also appear at the very top of the Instagram app, above the main feed, which means followers see Stories before they scroll through posts — making them one of the most visible surfaces on the platform for an engaged audience.</p>
+
+      <p>A brand's daily Story content can fall into many categories. <strong>Behind-the-scenes content</strong> gives followers a peek at the human reality behind the brand — the team working, products being made, the office space, or the process of creating something. This kind of content builds trust and relatability because it makes the brand feel real rather than corporate. <strong>Countdown Stories</strong> build anticipation for an upcoming launch, event, or announcement using Instagram's countdown sticker. <strong>Product or service highlight Stories</strong> show specific offerings in detail, often linking directly to the purchase page using the Link sticker. <strong>Testimonial Stories</strong> screenshot or reshare positive customer reviews, DMs, or tagged posts — pure social proof. And <strong>daily check-in Stories</strong> — a simple update, a thought, a question — keep the brand present in the minds of followers every day even between feed posts.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 8.2 -->
+    <div class="lesson" id="m8-stickers">
+      <div class="lesson-title"><span class="lesson-num">8.2</span>Interactive Story Stickers — Your Audience Engagement Toolkit</div>
+
+      <p>Instagram's interactive Story stickers are one of the most underused tools in social media management, and they are extraordinarily powerful for engagement and audience research. Each sticker type creates a different kind of interaction between the brand and its followers, and together they transform Stories from a one-way broadcast into a two-way conversation.</p>
+
+      <ul>
+        <li><strong>The Poll Sticker</strong> — Two-option polls that followers can vote on with a single tap. These are the highest-participation Story elements because the action is so effortless. Use polls for fun brand-adjacent questions ("Sunrise or sunset? ☀️🌙"), product feedback ("Which color should we launch next?"), audience preference insights ("Would you rather... A or B?"), or simple engagement games. Poll results are visible to the account manager and provide genuine insight into follower preferences.</li>
+
+        <li><strong>The Question Sticker</strong> — Allows followers to submit open-ended questions or responses. Use this for "Ask Me Anything" sessions (letting the founder or team answer questions from followers, which humanizes the brand), for gathering product FAQs to address in content, or for collecting testimonials and feedback. The most powerful use is question sticker responses — when followers ask questions and the manager answers them in a Story, followers feel personally seen and valued.</li>
+
+        <li><strong>The Quiz Sticker</strong> — Multiple choice quiz with correct/incorrect answers. Excellent for educational brands, trivia related to the brand's niche, or entertaining pop-quizzes that reveal something interesting. A fitness brand might run a "True or False: You can target belly fat with sit-ups" quiz. A quiz keeps followers on the Story long enough to engage with the options — which signals active attention to the algorithm.</li>
+
+        <li><strong>The Slider Sticker</strong> — An emoji slider that lets followers react on a scale. More playful than a poll, it is used for "How much do you love this?" or "Rate this look 👀" type content. Generates quick emotional responses without requiring heavy participation.</li>
+
+        <li><strong>The Countdown Sticker</strong> — A live countdown clock that followers can subscribe to be notified when it reaches zero. Invaluable for product launches, sales start times, event announcements, or content drops. Every follower who subscribes to the countdown is actively opting in to be reminded — free, organic notification marketing.</li>
+      </ul>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 8.3 -->
+    <div class="lesson" id="m8-highlights">
+      <div class="lesson-title"><span class="lesson-num">8.3</span>Story Highlights — Making the Best of Stories Permanent</div>
+
+      <p>Story Highlights appear on the profile as permanent Story collections pinned just below the bio. They are one of the most valuable and most neglected profile elements, because they extend the life of Story content beyond 24 hours and serve as a permanent information hub for new profile visitors.</p>
+
+      <p>Highlights should be organized by topic and named clearly. Common and effective Highlight categories for brand accounts include: <em>About Us</em> (brand story, team, values), <em>Products / Services</em> (showcasing specific offerings), <em>Reviews</em> (customer testimonials and feedback), <em>FAQs</em> (answers to the most common questions received in DMs), <em>Behind the Scenes</em>, and <em>How to Order / Book</em>. For time-sensitive campaigns, a temporary Highlight can be created for a specific sale, event, or product launch and removed when it is no longer relevant.</p>
+
+      <p>Highlight covers — the small circular icons that appear on the profile for each Highlight — should be custom-designed to match the brand's visual identity. Using default grey covers or a random assortment of screenshot thumbnails looks unprofessional. Canva has hundreds of Highlight cover templates; design a set in the brand's colors and icons before launching any Highlights. The set of Highlight covers contributes significantly to the polished, professional appearance of the overall profile.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 9 — ANALYTICS
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module9">
+    <div class="module-tag">Module 09</div>
+    <h2 class="module-title">Analytics, Instagram Insights & Client Reporting</h2>
+    <p class="module-intro">Data is the language of professional social media management. Without analytics, you are guessing. With analytics, you are making informed decisions. This module teaches you how to read Instagram data, what it means, and how to communicate it to clients in a way that demonstrates value.</p>
+
+    <!-- 9.1 -->
+    <div class="lesson" id="m9-metrics">
+      <div class="lesson-title"><span class="lesson-num">9.1</span>The Metrics That Actually Matter</div>
+
+      <p>Not all Instagram metrics are created equal. Some metrics look impressive but reveal nothing meaningful about business performance. Others are less glamorous but directly indicate whether the strategy is working. Understanding the difference is essential — because it determines what you optimize for and what you report to clients.</p>
+
+      <p><strong>Vanity Metrics vs. Value Metrics:</strong> Follower count is a vanity metric — a large following looks impressive but tells you nothing about whether those followers are engaged, converting, or even real. Likes are also largely vanity — they indicate a passive positive reaction but require minimal effort from the follower. The metrics that reveal genuine value are: <em>reach</em> (how many unique accounts saw the content), <em>impressions</em> (total times the content was viewed, including repeats), <em>engagement rate</em> (total interactions divided by reach, expressed as a percentage), <em>saves</em> (a strong signal of perceived value), <em>shares</em> (expands reach to new audiences), <em>profile visits</em> (indicates the content drove curiosity about the brand), <em>website clicks</em> or <em>link clicks</em> (directly measurable commercial intent), and <em>follower growth rate</em> (the percentage change in followers, which contextualizes raw numbers).</p>
+
+      <div class="grid2">
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">📊</span> Reach & Impressions</div>
+          <p>Reach = unique accounts who saw the content. Impressions = total views (one person watching twice counts as 2). High impressions with low reach means people are rewatching — excellent signal for Reels.</p>
+        </div>
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">💾</span> Saves</div>
+          <p>One of the most powerful signals on Instagram. When someone saves a post, they are telling the algorithm: this is valuable enough to come back to. High saves = high content quality.</p>
+        </div>
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">🔁</span> Shares</div>
+          <p>When someone shares a post to their Story or sends it to a friend in DMs, they are becoming a distributor of the brand's content — organic word-of-mouth amplification. Optimize for this.</p>
+        </div>
+        <div class="grid-card">
+          <div class="grid-card-title"><span class="icon">🔗</span> Link Clicks</div>
+          <p>This is the most direct measure of commercial intent on Instagram. Every click on the link in bio (or a Story link) is a follower who was motivated enough to take an external action.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 9.2 -->
+    <div class="lesson" id="m9-insights">
+      <div class="lesson-title"><span class="lesson-num">9.2</span>Navigating Instagram Insights</div>
+
+      <p>Instagram Insights is available on all Business and Creator accounts. To access it, tap the bar chart icon on the profile or tap "View Insights" below any individual post. The dashboard provides data at three levels: account-level (overall performance over a selected time period), post-level (individual post metrics), and audience-level (demographic and behavioral data about followers).</p>
+
+      <p>At the <strong>account level</strong>, you can see overall reach, impressions, content interactions, and follower change over the last 7, 14, 30, or 90 days. This is the view you use for weekly and monthly check-ins — it tells you whether the account's overall trajectory is positive and what content types are driving the most activity.</p>
+
+      <p>At the <strong>post level</strong>, tapping into the insights for any individual post shows you exactly how it performed: how many accounts it reached (and what percentage were non-followers, which is key for Reels), where the reach came from (Explore, hashtags, home feed, profile), how many saves and shares it generated, and how many profile visits it drove. This data tells you what worked and why — use it to create more content like the best performers and less like the worst performers.</p>
+
+      <p>The <strong>audience insights</strong> tab is invaluable for understanding who follows the account. It shows the gender split, the top age ranges, the top countries and cities, and — crucially — the days and hours when followers are most active. Cross-reference the "most active times" data with when you typically post to ensure the brand is reaching its audience at peak engagement moments.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 9.3 -->
+    <div class="lesson" id="m9-reporting">
+      <div class="lesson-title"><span class="lesson-num">9.3</span>Client Reporting — Demonstrating Your Value</div>
+
+      <p>The ability to report clearly and compellingly on performance is what separates a manager who keeps clients long-term from one who loses them within three months. Clients need to see proof that their investment in Instagram management is producing results. Your job is to give them that proof in a form that is easy to understand, honest about challenges, and tied to their business goals — not just a list of numbers.</p>
+
+      <p>At KDM Social Groups, all managed accounts receive a monthly performance report delivered by the 5th of the following month. This report is not a screenshot of Instagram Insights with no context. It is a professional document that covers: key metrics compared to the previous month (reach, engagement rate, follower growth, link clicks), the top 3 performing posts and why they performed well, the lowest performing content and what the learning is, the growth trajectory (is the account improving?), observations about the audience and their behavior, and the strategic recommendations for the next month based on this month's data.</p>
+
+      <div class="example">
+        <div class="example-label">How to Frame Results Professionally</div>
+        <p>Instead of writing: "We got 45,000 impressions this month."</p>
+        <p>Write: "The account reached 32,400 unique accounts this month — a 27% increase from last month. This growth was largely driven by the Reel we published on the 14th, which alone reached 12,000 accounts (38% of which were non-followers, meaning new potential customers discovered the brand through that single piece of content). We're recommending we continue the educational Reel format that performed best and increase posting frequency to four Reels per week next month to sustain this momentum."</p>
+        <p>The second version shows understanding, demonstrates value, and gives the client confidence that you know what you're doing.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 10 — PAID ADS
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module10">
+    <div class="module-tag">Module 10</div>
+    <h2 class="module-title">Paid Advertising Basics on Instagram</h2>
+    <p class="module-intro">Organic reach is powerful, but paid advertising is the accelerator. When organic content is working well, putting money behind it can dramatically expand its reach, accelerate growth, and generate direct commercial results. This module teaches the fundamentals of Instagram advertising.</p>
+
+    <!-- 10.1 -->
+    <div class="lesson" id="m10-ads">
+      <div class="lesson-title"><span class="lesson-num">10.1</span>Understanding Instagram Ads</div>
+
+      <p>Instagram ads are paid promotional content that appear in users' feeds, Stories, the Explore page, and the Reels tab. Unlike organic posts, which are only shown to existing followers and whoever the algorithm decides to distribute them to, paid ads can be targeted precisely to reach specific demographics, interests, and behaviors — including people who have never heard of the brand.</p>
+
+      <p>There are two ways to run Instagram ads. The first is the <strong>Boost Post</strong> option — a simple, in-app tool that allows you to take an existing organic post and put a budget behind it to reach more people. Boosting is limited in targeting options and is best for simple objectives like increasing post reach or profile visits. It is quick and easy but not the most sophisticated or cost-efficient method.</p>
+
+      <p>The second, and far more powerful method, is running ads through <strong>Meta Ads Manager</strong> — the professional advertising platform that manages paid campaigns across both Facebook and Instagram. Ads Manager gives you full control over the campaign objective (awareness, engagement, traffic, leads, conversions), the audience targeting (demographics, interests, behaviors, custom audiences, lookalike audiences), the ad creative (image, video, carousel, Story format), the budget and bidding strategy, and the performance data. Learning Ads Manager is a significant investment of time, but it is one of the most valuable skills an Instagram manager can have.</p>
+
+      <div class="callout">
+        <div class="callout-label">Important</div>
+        <p>Running ads with a client's money is a serious responsibility. Never boost a post or launch a campaign without explicit client approval of the budget, objective, and targeting. A mismanaged ad spend can waste thousands of naira or dollars in hours. Always present a brief campaign plan for approval before activating any paid promotion.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 10.2 -->
+    <div class="lesson" id="m10-targeting">
+      <div class="lesson-title"><span class="lesson-num">10.2</span>Audience Targeting — Reaching the Right People</div>
+
+      <p>The power of Instagram advertising is not in the creative — it is in the targeting. The most beautiful ad in the world shown to the wrong audience produces nothing. A mediocre ad shown to exactly the right audience can produce extraordinary results. This is why understanding and building the right audience is the most strategic skill in paid social media advertising.</p>
+
+      <p><strong>Core Audiences</strong> — These are audiences you build from scratch using demographic filters (age, gender, location), interest categories (Instagram aggregates users based on what content they engage with), and behavior patterns. For a Nigerian fashion brand targeting women aged 22–40 in Lagos who are interested in style and online shopping, this targeting can be achieved with remarkable precision through Meta Ads Manager's core audience builder.</p>
+
+      <p><strong>Custom Audiences</strong> — These are audiences built from existing data. If the client has a customer email list, that list can be uploaded to Meta and the ads will be shown specifically to those people who are on Instagram. You can also build custom audiences from people who have engaged with the Instagram account in the last 30, 60, or 90 days, or people who have visited the client's website (using the Meta Pixel, a small piece of code installed on the website that tracks visitors). Custom audiences are typically the highest-converting ad audiences because these people already know the brand.</p>
+
+      <p><strong>Lookalike Audiences</strong> — Once you have a Custom Audience (e.g., existing customers), Meta can analyze the characteristics of those people and find other Instagram users who are similar to them. This is called a Lookalike Audience. A 1% Lookalike of your customer base means Meta finds the 1% of Instagram users in your chosen country who are most similar to your existing customers. These audiences are incredibly efficient for reaching new people who are likely to be interested in the brand because they share characteristics with people who have already purchased.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 11 — CRISIS MANAGEMENT
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module11">
+    <div class="module-tag">Module 11</div>
+    <h2 class="module-title">Crisis Management & Reputation Defense</h2>
+    <p class="module-intro">Every brand, at some point, will face a negative situation on Instagram — a viral complaint, a damaging review, a public controversy, or a mistake that escalates. How the brand responds in those moments defines its reputation for months or years. This module teaches you how to handle them.</p>
+
+    <!-- 11.1 -->
+    <div class="lesson" id="m11-crisis">
+      <div class="lesson-title"><span class="lesson-num">11.1</span>Crisis Response — The First 60 Minutes Are Everything</div>
+
+      <p>A social media crisis is any situation where negative content about a brand spreads rapidly online, threatens the brand's reputation, or generates a volume of complaints and attention that cannot be managed through normal community management processes. Crises can be triggered by a defective product, a PR misstep, a screenshot of an internal conversation gone wrong, a viral negative customer experience, or external events that reflect badly on the brand's industry.</p>
+
+      <p>The first 60 minutes of a crisis are the most important. In that window, the narrative is still forming — people are deciding how to feel about the situation, media and influencers are deciding whether to cover it, and the brand has a narrow opportunity to get ahead of it before it solidifies into something harder to reverse. The worst thing a brand can do in the first hour of a crisis is go silent, delete the evidence, or respond defensively.</p>
+
+      <p>The KDM Crisis Response Protocol follows this sequence:</p>
+
+      <ol>
+        <li><strong>Detect early</strong> — The earlier you catch a crisis forming, the more control you have. This is why daily monitoring matters. Set up Google Alerts for the brand name and check tagged posts and comments morning, midday, and evening.</li>
+        <li><strong>Do not panic</strong> — Act quickly, but never impulsively. A rash response from a panicked manager can make a crisis significantly worse.</li>
+        <li><strong>Alert the client immediately</strong> — The moment you detect a potential crisis situation, contact the client or supervisor before taking any action. They need to be informed and involved in the response decision.</li>
+        <li><strong>Assess the situation</strong> — Is this a genuine complaint that has merit? Is there factual misinformation being spread? Is this an isolated incident being amplified by a vocal minority, or is it genuinely widespread? The nature of the crisis determines the response.</li>
+        <li><strong>Acknowledge publicly, fast</strong> — For most crises, an early, sincere public acknowledgment limits the spread. A post or Story that says "We're aware of the concern being raised by our customers and we are taking it seriously. We will provide a full response within 24 hours" demonstrates accountability and buys time for a proper resolution.</li>
+        <li><strong>Respond with facts, empathy, and action</strong> — When the full response is ready, it should acknowledge the problem without being defensive, take responsibility where appropriate, communicate what action is being taken, and provide a clear path forward for affected customers.</li>
+      </ol>
+
+      <div class="callout pink">
+        <div class="callout-label">Never Do This in a Crisis</div>
+        <p>Never delete a post about the crisis unless it contains illegal content, harassment, or personal information — deleting legitimate complaints makes it look like you are hiding something, and screenshots have almost certainly already been taken. Never argue with complainants publicly. Never dismiss the concerns of customers. Never say "No comment." Never post normal promotional content while a crisis is ongoing — it is tone-deaf and will amplify the criticism.</p>
+      </div>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 11.2 -->
+    <div class="lesson" id="m11-negative">
+      <div class="lesson-title"><span class="lesson-num">11.2</span>Managing Negative Comments Day-to-Day</div>
+
+      <p>Not every negative comment is a crisis — most are simply part of doing business publicly. Individual complaints, critical feedback, and even rude comments are normal events in the life of any Instagram account, and managing them consistently and professionally is a daily part of the job.</p>
+
+      <p>There is a spectrum of negative comments, each requiring a different response. At one end is <strong>genuine negative feedback</strong> — a customer who had a bad experience and is expressing it. This deserves a genuine, empathetic response that acknowledges the issue and offers a resolution path. It should never be deleted. At the other end is <strong>malicious harassment or spam</strong> — content designed purely to harm, threaten, or confuse, with no legitimate grievance behind it. This can and should be hidden or removed using Instagram's tools, and the account can be blocked or reported if necessary.</p>
+
+      <p>In between these extremes is a wide range: critical but fair feedback (engage and resolve), competitor bashing (ignore or hide, never engage), trolling (ignore — engagement feeds trolls and amplifies their visibility), off-topic spam (hide and report), and misinformation about the brand (correct calmly and factually with a single response, then disengage). Knowing which type of negative comment you are dealing with determines the right action.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MODULE 12 — KDM WORKFLOWS
+  ═══════════════════════════════════════════ -->
+  <section class="module" id="module12">
+    <div class="module-tag">Module 12</div>
+    <h2 class="module-title">KDM Standards, Delivery Processes & The Manager Checklist</h2>
+    <p class="module-intro">This final module brings everything together into the specific workflows, standards, and checklists that govern how Instagram management is done at KDM Social Groups. These are not suggestions — they are the professional baseline every manager is expected to meet, every day, for every account.</p>
+
+    <!-- 12.1 -->
+    <div class="lesson" id="m12-process">
+      <div class="lesson-title"><span class="lesson-num">12.1</span>The KDM Content Delivery Process</div>
+
+      <p>At KDM Social Groups, every managed account follows a structured monthly delivery cycle. This cycle ensures consistent, high-quality management for every client, eliminates last-minute scrambles, and creates a transparent workflow that clients and managers can rely on.</p>
+
+      <p>The cycle begins in the final week of the current month. By the <strong>25th of each month</strong>, the manager must have completed the following for the following month: the content calendar (all planned posts with dates, formats, caption concepts, and visual briefs), the Reel concept list (topics and hooks for all planned Reels), the hashtag sets for each content pillar, and any campaign plans for the upcoming month (launches, promotions, events). This package is submitted to the client for review.</p>
+
+      <p>The client has until the <strong>27th</strong> to provide feedback or approval. If feedback is received, revisions are made and resubmitted by the <strong>29th</strong>. If no feedback is received, approval is assumed and the calendar is finalized. By the <strong>1st of the new month</strong>, all content for the first two weeks is fully designed, captioned, and scheduled in the scheduling tool. The second two weeks are completed by the 15th.</p>
+
+      <p>Throughout the month, daily tasks follow this routine:</p>
+
+      <ul>
+        <li><strong>Morning (9am)</strong> — Check all DMs and respond. Check all new comments and reply. Check any story interactions (poll results, question responses). Post the day's scheduled Story content.</li>
+        <li><strong>Midday (12–2pm)</strong> — Monitor comments on the day's feed post. Do strategic engagement (comment on relevant accounts in the niche). Check if any messages were missed.</li>
+        <li><strong>Evening (6–8pm)</strong> — Final DM and comment check. Monitor any ad campaigns that are running. Review the day's performance data if a post went live that day. Flag anything unusual for the client's attention.</li>
+      </ul>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 12.2 -->
+    <div class="lesson" id="m12-voice">
+      <div class="lesson-title"><span class="lesson-num">12.2</span>Brand Voice Guide — Writing as the Brand, Every Time</div>
+
+      <p>At KDM Social Groups, every client account begins with a Brand Voice document — a short reference guide that defines how the brand speaks on Instagram. Before writing a single caption or DM response, the manager must understand and internalize this document completely.</p>
+
+      <p>A Brand Voice document defines: the brand's personality (e.g., "sophisticated and aspirational, but never cold"), the tone modifiers (e.g., "warm, direct, confident"), words and phrases the brand uses frequently, words and phrases the brand never uses, how the brand addresses its audience (e.g., "our community," "beautiful," "love"), the formality level (formal, semi-formal, casual), and the use of humor (yes or no, and if yes, what type). For each new client, the manager drafts this document based on an onboarding questionnaire and refines it with client input before any content is written.</p>
+
+      <p>The voice guide also includes caption templates for recurring content types. For example, a product launch caption always follows a specific structure for this brand. A testimonial repost always uses a specific format. A Monday motivational post always opens with a specific kind of hook. These templates ensure consistency across weeks, months, and even if the account manager changes — the brand's voice remains stable.</p>
+    </div>
+
+    <hr class="lesson-divider"/>
+
+    <!-- 12.3 -->
+    <div class="lesson" id="m12-checklist">
+      <div class="lesson-title"><span class="lesson-num">12.3</span>The KDM Instagram Manager Master Checklist</div>
+
+      <p>Use this checklist to audit your performance and ensure every account is receiving the full standard of KDM Social Groups management. This checklist is reviewed weekly by managers and monthly by supervisors.</p>
+
+      <div class="callout green">
+        <div class="callout-label">Daily Checklist</div>
+        <p>
+          ☐ All DMs checked and responded to within the SLA window<br/>
+          ☐ All comments on feed posts checked and replied to where appropriate<br/>
+          ☐ Story content published for the day (minimum 1, ideally 3–5 frames)<br/>
+          ☐ Story interactions checked (poll votes noted, question responses replied to)<br/>
+          ☐ No spam, offensive, or harmful comments remaining visible on any post<br/>
+          ☐ Scheduled posts confirmed to have published correctly<br/>
+          ☐ Any active ad campaigns checked for performance anomalies
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">Weekly Checklist</div>
+        <p>
+          ☐ Weekly Instagram Insights reviewed (reach, follower change, top posts)<br/>
+          ☐ Upcoming week's posts confirmed as scheduled in scheduling tool<br/>
+          ☐ Content for the following week drafted and in client approval pipeline<br/>
+          ☐ Hashtag performance noted and rotating sets updated<br/>
+          ☐ Competitor accounts briefly reviewed for trend or format insights<br/>
+          ☐ Link in bio reviewed and updated to reflect current priorities<br/>
+          ☐ Any Story Highlights reviewed for relevance (outdated content removed)<br/>
+          ☐ Strategic engagement time completed (commenting on niche accounts)<br/>
+          ☐ UGC or tagged content checked and best content saved for reposting
+        </p>
+      </div>
+
+      <div class="callout pink">
+        <div class="callout-label">Monthly Checklist</div>
+        <p>
+          ☐ Full monthly performance report drafted and submitted to client by the 5th<br/>
+          ☐ Next month's content calendar drafted and submitted by the 25th<br/>
+          ☐ Content pillar performance reviewed (which pillars performed best?)<br/>
+          ☐ Audience growth rate calculated and documented<br/>
+          ☐ Top 3 and bottom 3 posts identified with analysis notes<br/>
+          ☐ Content strategy adjusted for next month based on this month's data<br/>
+          ☐ Client communication: monthly strategy call or update message<br/>
+          ☐ Brand voice document reviewed for any needed updates<br/>
+          ☐ All content templates reviewed for visual freshness (update if stale)<br/>
+          ☐ Competitor landscape scan: note any major changes or opportunities
+        </p>
+      </div>
+
+      <p>A manager who completes every item on every version of this checklist consistently, for every account, every month, is performing at the highest level of professional Instagram management. This is the standard KDM Social Groups holds for every team member — not because the checklist is everything, but because it ensures nothing important is ever missed.</p>
+
+      <div class="callout yellow">
+        <div class="callout-label">A Final Word from KDM Social Groups</div>
+        <p>Instagram management is a craft. Like any craft, it requires a combination of knowledge, practice, attention to detail, and genuine care for the work. Every account you manage is a real business with real stakes — real owners who have invested their money, time, and trust in KDM Social Groups and in you personally. Honor that trust with professionalism, creativity, and relentless improvement. The brands that succeed on Instagram are not the ones with the biggest budgets or the most followers — they are the ones that show up consistently, communicate authentically, and never stop learning. That is what KDM Social Groups builds, and that is what you are now trained to deliver.</p>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  toggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
